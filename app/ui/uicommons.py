@@ -42,7 +42,7 @@ gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
 from gi.repository import Gtk, Gdk, GLib
 
-from app.settings import Settings, SettingsException, IS_DARWIN, IS_LINUX, GTK_PATH
+from app.settings import Settings, SettingsException, GTK_PATH, IS_DARWIN, IS_LINUX, IS_WIN
 
 # Setting mod mask for keyboard depending on platform
 MOD_MASK = Gdk.ModifierType.MOD2_MASK if IS_DARWIN else Gdk.ModifierType.CONTROL_MASK
@@ -295,44 +295,44 @@ class Column(IntEnum):
 
 # *************** Keyboard keys *************** #
 
-if IS_LINUX:
+if IS_WIN:
     class KeyboardKey(IntEnum):
-        """ The raw(hardware) codes [Linux] of the keyboard keys. """
-        E = 26
-        R = 27
-        T = 28
-        P = 33
-        S = 39
-        F = 41
-        X = 53
-        C = 54
-        V = 55
-        W = 25
-        Z = 52
-        INSERT = 118
-        HOME = 110
-        END = 115
-        UP = 111
-        DOWN = 116
-        PAGE_UP = 112
-        PAGE_DOWN = 117
-        LEFT = 113
-        RIGHT = 114
-        F2 = 68
-        F4 = 70
-        F5 = 71
-        F7 = 73
-        SPACE = 65
-        DELETE = 119
-        BACK_SPACE = 22
-        RETURN = 36
-        CTRL_L = 37
-        CTRL_R = 105
-        # Laptop codes
-        HOME_KP = 79
-        END_KP = 87
-        PAGE_UP_KP = 81
-        PAGE_DOWN_KP = 89
+        """ The raw(hardware) codes [Windows] of the keyboard keys. """
+        E = 69
+        R = 82
+        T = 84
+        P = 80
+        S = 83
+        F = 70
+        X = 88
+        C = 67
+        V = 86
+        W = 87
+        Z = 90
+        INSERT = 45
+        HOME = 36
+        END = 35
+        UP = 38
+        DOWN = 40
+        PAGE_UP = 33
+        PAGE_DOWN = 34
+        LEFT = 37
+        RIGHT = 39
+        F2 = 113
+        F4 = 115
+        F5 = 116
+        F7 = 118
+        SPACE = 32
+        DELETE = 46
+        BACK_SPACE = 8
+        RETURN = 13
+        CTRL_L = 17
+        CTRL_R = 163
+        # Laptop codes.
+        HOME_KP = -1
+        END_KP = -1
+        PAGE_UP_KP = -1
+        PAGE_DOWN_KP = -1
 
         UNDEFINED = -1
 
@@ -389,42 +389,42 @@ elif IS_DARWIN:
 
 else:
     class KeyboardKey(IntEnum):
-        """ The raw(hardware) codes [Windows] of the keyboard keys. """
-        E = 69
-        R = 82
-        T = 84
-        P = 80
-        S = 83
-        F = 70
-        X = 88
-        C = 67
-        V = 86
-        W = 87
-        Z = 90
-        INSERT = 45
-        HOME = 36
-        END = 35
-        UP = 38
-        DOWN = 40
-        PAGE_UP = 33
-        PAGE_DOWN = 34
-        LEFT = 37
-        RIGHT = 39
-        F2 = 113
-        F4 = 115
-        F5 = 116
-        F7 = 118
-        SPACE = 32
-        DELETE = 46
-        BACK_SPACE = 8
-        RETURN = 13
-        CTRL_L = 17
-        CTRL_R = 163
-        # Laptop codes.
-        HOME_KP = -1
-        END_KP = -1
-        PAGE_UP_KP = -1
-        PAGE_DOWN_KP = -1
+        """ The raw(hardware) codes [Linux] of the keyboard keys. """
+        E = 26
+        R = 27
+        T = 28
+        P = 33
+        S = 39
+        F = 41
+        X = 53
+        C = 54
+        V = 55
+        W = 25
+        Z = 52
+        INSERT = 118
+        HOME = 110
+        END = 115
+        UP = 111
+        DOWN = 116
+        PAGE_UP = 112
+        PAGE_DOWN = 117
+        LEFT = 113
+        RIGHT = 114
+        F2 = 68
+        F4 = 70
+        F5 = 71
+        F7 = 73
+        SPACE = 65
+        DELETE = 119
+        BACK_SPACE = 22
+        RETURN = 36
+        CTRL_L = 37
+        CTRL_R = 105
+        # Laptop codes
+        HOME_KP = 79
+        END_KP = 87
+        PAGE_UP_KP = 81
+        PAGE_DOWN_KP = 89
 
         UNDEFINED = -1
 
